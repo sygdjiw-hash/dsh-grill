@@ -1,4 +1,4 @@
-# milestone-grill state
+# dsh-grill state
 
 goal: 给 CLI 工具加上 `--json` 输出并发布 v2.0.0
 done_when: `--json` 端到端可用、全部测试通过、README 更新、用户验收通过

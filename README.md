@@ -1,4 +1,4 @@
-# milestone-grill
+# dsh-grill
 
 一个 Agent Skill：长任务中，模型每有重大突破就**主动发消息**，用几句话总结当前进度、报出大概的整体百分比，并向你抛出一个尖锐的验收拷问；进度写进持久账本，收尾给出可复现的验收清单，方便你事后检验后再发布到 GitHub。
 
@@ -6,7 +6,7 @@
 
 ## 它怎么工作
 
-1. **开工立账本**：把目标拆成 3–6 个带权重的里程碑（至少 10% 留给验证收尾），写入工作目录的 `.milestone-grill/state.md`。
+1. **开工立账本**：把目标拆成 3–6 个带权重的里程碑（至少 10% 留给验证收尾），写入工作目录的 `.dsh-grill/state.md`。
 2. **突破就报**：核心能力跑通、阻塞 bug 修好并验证、关键假设证实、里程碑达成时，立刻发最多四行的消息：
 
    ```
@@ -24,22 +24,22 @@ DSH（DeepSeek Harness，含 dsh-go 手机 App）：
 
 ```bash
 mkdir -p ~/.dsh/skills
-cp -r milestone-grill ~/.dsh/skills/
+cp -r dsh-grill ~/.dsh/skills/
 ```
 
-任何支持 Agent Skills `SKILL.md` 的客户端：把整个 `milestone-grill/` 放进它的 skills 目录（如 `~/.agents/skills/`）。
+任何支持 Agent Skills `SKILL.md` 的客户端：把整个 `dsh-grill/` 放进它的 skills 目录（如 `~/.agents/skills/`）。
 
 ## 使用
 
-- 正常开始一个多步骤任务；也可以直接说「用 milestone-grill 做这个」。
+- 正常开始一个多步骤任务；也可以直接说「用 dsh-grill 做这个」。
 - 加载后对当前整个任务生效：每次重大突破自动汇报、报约百分比、拷问。
 - 工作目录长这样：
 
   ```
-  .milestone-grill/state.md   # 里程碑、权重、检查点、待检验项
+  .dsh-grill/state.md   # 里程碑、权重、检查点、待检验项
   ```
 
-  `examples/state.example.md` 有一份完整示例。发布仓库前记得把 `.milestone-grill/` 加进 `.gitignore`。
+  `examples/state.example.md` 有一份完整示例。发布仓库前记得把 `.dsh-grill/` 加进 `.gitignore`。
 
 ## 适合 / 不适合
 
@@ -54,7 +54,7 @@ cp -r milestone-grill ~/.dsh/skills/
 
 ## English
 
-milestone-grill is an Agent Skill (SKILL.md) that makes an agent proactively report major breakthroughs during a long task: a short progress message, an approximate overall completion percentage, and one sharp verification question for the user. It keeps a durable milestone ledger, respects honest percentage caps until the user verifies, and finishes with a reproducible verification checklist before a GitHub release.
+dsh-grill is an Agent Skill (SKILL.md) that makes an agent proactively report major breakthroughs during a long task: a short progress message, an approximate overall completion percentage, and one sharp verification question for the user. It keeps a durable milestone ledger, respects honest percentage caps until the user verifies, and finishes with a reproducible verification checklist before a GitHub release.
 
 ## 文件
 

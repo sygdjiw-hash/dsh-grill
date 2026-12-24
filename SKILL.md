@@ -1,10 +1,10 @@
 ---
-name: milestone-grill
+name: dsh-grill
 description: 长任务进行中，每当出现重大突破（核心功能真正跑通、关键 bug 修复且验证通过、关键假设被证据证实、重要里程碑交付）就主动给用户发一条简短进度消息：说清突破、证据和整体进度约百分之多少，再抛出一个尖锐的验收拷问，并把检查点写进持久账本；收尾时给出可供事后检验的清单，方便用户验收后发布 GitHub。Use when the model should proactively report progress at every major breakthrough, give a rough overall completion percentage, and grill the user with a pointed verification question during a multi-step task, especially before a GitHub release.
 whenToUse: 用户要求「有重大突破就主动汇报」「每完成一个里程碑报百分比」「随时拷问我」「做完我验收完再发 GitHub」，或你在执行多步骤开发、调研、写作任务并需要自动设置进度检查点时。
 ---
 
-# milestone-grill
+# dsh-grill
 
 把「重大突破 → 主动汇报 → 进度百分比 → 验收拷问」变成硬性流程，而不是想起来才报。加载后对当前整个任务生效，不需要用户再次提醒。
 
@@ -27,12 +27,12 @@ whenToUse: 用户要求「有重大突破就主动汇报」「每完成一个里
 接到多步骤任务、第一次触发前：
 
 1. 把最终目标写成可验收的一句话，拆成 3–6 个里程碑并分配权重（合计 100%），至少留 10% 给「验证与收尾」。
-2. 把账本写到工作目录 `.milestone-grill/state.md`（没有就建）。之后每轮先读它再算进度，避免跨轮或上下文压缩后口径漂移。若没有可写目录，就把同样内容留在会话里。
+2. 把账本写到工作目录 `.dsh-grill/state.md`（没有就建）。之后每轮先读它再算进度，避免跨轮或上下文压缩后口径漂移。若没有可写目录，就把同样内容留在会话里。
 
 账本格式（可增删注释，别丢字段）：
 
 ```markdown
-# milestone-grill state
+# dsh-grill state
 goal: <用户要的最终结果>
 done_when: <怎么算 100%>
 milestones:
@@ -80,7 +80,7 @@ checkpoints:
 待你检验：<攒下的拷问清单，逐条带出证据位置>
 ```
 
-然后准备 GitHub 发布（只准备，不替用户 push 或发版，除非用户明确要求）：确认测试与构建真的通过、README 的安装和运行步骤在干净环境能照做、变更说明写好，把 `.milestone-grill/` 账本、密钥、令牌、手机号、本机路径排除出要公开的仓库。用户说「检验完了」之后，才把账本里对应项划掉，并把进度标到 100%。
+然后准备 GitHub 发布（只准备，不替用户 push 或发版，除非用户明确要求）：确认测试与构建真的通过、README 的安装和运行步骤在干净环境能照做、变更说明写好，把 `.dsh-grill/` 账本、密钥、令牌、手机号、本机路径排除出要公开的仓库。用户说「检验完了」之后，才把账本里对应项划掉，并把进度标到 100%。
 
 ## 别这么做
 
